@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StegoCrypt — Steganografi LSB & Enkripsi AES</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>StegoCrypt</h1>
+      <p>Enkripsi AES-256 & Steganografi Citra Metode LSB</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="encode">Encrypt & Sisipkan</button>
+      <button class="tab-btn" data-tab="decode">Decrypt & Ekstrak</button>
+    </div>
+
+    <!-- PANEL ENCRYPT / SISIPKAN -->
+    <section id="encode" class="tab-content active">
+      <div class="form-group">
+        <label for="encodeImage">1. Pilih Gambar Penampung (PNG / JPG / WEBP)</label>
+        <input type="file" id="encodeImage" accept="image/*" />
+        <small id="capacityInfo" class="info-text">Belum ada gambar dipilih.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="secretMessage">2. Tulis Pesan Rahasia</label>
+        <textarea id="secretMessage" rows="4" placeholder="Ketik pesan rahasia di sini..."></textarea>
+        <small id="charCount" class="info-text">0 karakter</small>
+      </div>
+
+      <div class="form-group">
+        <label for="encodePassword">3. Kunci Rahasia (Password Enkripsi)</label>
+        <input type="password" id="encodePassword" placeholder="Masukkan password..." />
+      </div>
+
+      <button id="btnEncode" class="primary-btn">Enkripsi & Unduh Stego-Image (.PNG)</button>
+      <div id="encodeStatus" class="status-box"></div>
+    </section>
+
+    <!-- PANEL DECRYPT / EKSTRAK -->
+    <section id="decode" class="tab-content">
+      <div class="form-group">
+        <label for="decodeImage">1. Unggah Stego-Image (.PNG)</label>
+        <input type="file" id="decodeImage" accept="image/png,image/*" />
+      </div>
+
+      <div class="form-group">
+        <label for="decodePassword">2. Masukkan Kunci Rahasia (Password)</label>
+        <input type="password" id="decodePassword" placeholder="Masukkan password yang sama..." />
+      </div>
+
+      <button id="btnDecode" class="primary-btn">Ekstrak & Dekripsi Pesan</button>
+      <div id="decodeStatus" class="status-box"></div>
+
+      <div class="form-group result-group">
+        <label for="decodedOutput">Hasil Pesan Asli:</label>
+        <textarea id="decodedOutput" rows="4" readonly placeholder="Pesan hasil dekripsi akan muncul di sini..."></textarea>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="hiddenCanvas" style="display: none;"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
